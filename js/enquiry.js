@@ -39,12 +39,30 @@ form.addEventListener("submit", async e => {
   const results = fields.map(check);
   if (results.includes(false)) { fields.find(el => el.getAttribute("aria-invalid") === "true").focus(); return; }
   const v = n => form.elements[n].value.trim();
-  const req = await createRequest({ service: v("service"), title: v("title"), details: v("details"), area: v("area"),
-    address: v("area"), timing: v("timing"), name: v("first") + " " + v("last"), email: v("email"), phone: v("phone") });
+    const submitBtn = form.querySelector('button[type="submit"]');
+  const formError = document.getElementById("form-error");
+  formError.textContent = ""; submitBtn.disabled = true;
+  let req;
+  try { req = await createRequest({ service: v("service"), title: v("title"), details: v("details"), area: v("area"),
+    address: v("area"), timing: v("timing"), name: v("first") + " " + v("last"), email: v("email"), phone: v("phone") }); }
+  catch (err) { console.error(err); formError.textContent = "Sorry, we couldn't send your enquiry. Please check your connection and try again."; submitBtn.disabled = false; return; }
   form.hidden = true;
   const done = document.getElementById("done");
   done.hidden = false;
   document.getElementById("ref").textContent = req.ref;
   document.getElementById("done-email").textContent = req.email;
   done.focus();
+});
+const est = document.getElementById("estimate");
+function showEstimate() {
+  const s = SERVICES.find(x => x.name === sel.value);
+  est.textContent = s ? `Starting price: ${naira(s.price)}. Your final quote is confirmed before any work begins.` : "";
+}
+sel.addEventListener("change", showEstimate);
+showEstimate();
+document.getElementById("copy-ref").addEventListener("click", async e => {
+  try {
+    await navigator.clipboard.writeText(document.getElementById("ref").textContent);
+    e.target.textContent = "Copied ✓";
+  } catch { e.target.textContent = "Couldn't copy. Please select it."; }
 });

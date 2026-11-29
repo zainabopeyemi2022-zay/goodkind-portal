@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Staff dashboard | Goodkind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header"></div>
+  <main id="main">
+    <div class="container page">
+      <span class="eyebrow">Staff only</span>
+      <h1 class="page-title">Request dashboard</h1>
+
+      <section id="gate" class="panel gate">
+        <form id="gate-form" novalidate>
+          <div class="field"><label for="staff-email">Staff email</label><input id="staff-email" type="email" autocomplete="username" /></div>
+          <div class="field"><label for="pass">Password</label><input id="pass" type="password" autocomplete="current-password" /></div>
+          <p class="error" id="gate-error" role="alert"></p>
+          <button class="btn btn-dark" type="submit">Enter dashboard</button>
+        </form>
+      </section>
+
+      <section id="panel" hidden>
+        <div class="admin-bar">
+          <p class="muted">Update the status, quote and appointment. Customers see changes on the Track page.</p>
+          <button id="logout" class="btn btn-light" type="button">Log out</button>
+        </div>
+        <div id="list"></div>
+      </section>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

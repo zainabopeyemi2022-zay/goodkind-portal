@@ -48,3 +48,7 @@ summary { cursor: pointer; font-weight: 600; } details p { margin: 10px 0 0; }
   .panel { padding: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+label.field { font-size: .8rem; font-weight: 600; }
+.saved { font-size: .85rem; margin-left: 10px; color: #2d6a1f; }
+.admin-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 20px 0; }
+.gate { max-width: 420px; }

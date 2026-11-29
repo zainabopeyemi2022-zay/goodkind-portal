@@ -17,7 +17,7 @@
   <footer class="site-footer"><div class="container footer-inner">
     <a href="index.html" class="logo">goodkind</a>
     <p>A little help. A better everyday.</p>
-    <nav aria-label="Footer"><a href="help.html">Help centre</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
+    <nav aria-label="Footer"><a href="help.html">Help centre</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="admin.html">Staff</a></nav>
     <p class="legal">© 2026 Goodkind Services. All rights reserved.</p>
   </div></footer>`;
   const btn = document.getElementById("menu-toggle"), nav = document.getElementById("nav");

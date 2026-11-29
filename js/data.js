@@ -25,33 +25,33 @@ const STAGES = [
 
 const naira = n => "₦" + Number(n).toLocaleString("en-NG");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const KEY = "goodkind_requests";
+const SUPABASE_URL = "https://cqezbthwsadaefaielkd.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_N2B119T46gREDtw-pXozHg_qllhvsnd";
+const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
-function loadRequests() {
-  try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; }
-}
-function saveRequests(list) {
-  try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) { console.error(e); }
-}
-function seedDemo() {
-  const list = loadRequests();
-  if (!list.some(r => r.ref === "GK-1048")) {
-    list.push({ ref: "GK-1048", email: "ada@example.com", title: "Kitchen tap repair", service: "Home repairs",
-      area: "Yaba, Lagos", address: "24 Lavender Street, Yaba, Lagos", stage: 3, quote: 15000,
-      created: "2026-11-16T09:42:00", appointment: "Wednesday, 18 Nov, 10:00 am – 12:00 pm" });
-    saveRequests(list);
-  }
-}
-// Later: replace these two functions with Supabase calls.
-async function createRequest(data) {
-  const list = loadRequests();
-  let ref;
-  do { ref = "GK-" + (1000 + Math.floor(Math.random() * 9000)); } while (list.some(r => r.ref === ref));
-  const req = { ref, ...data, stage: 0, quote: null, appointment: null, created: new Date().toISOString() };
-  list.push(req); saveRequests(list);
-  return req;
+async function createRequest(d) {
+  const { data, error } = await db.rpc("create_request", {
+    p_service: d.service, p_title: d.title, p_details: d.details, p_area: d.area,
+    p_timing: d.timing, p_name: d.name, p_email: d.email, p_phone: d.phone || null
+  });
+  if (error) throw error;
+  return { ref: data, email: d.email };
 }
 async function findRequest(ref, email) {
-  return loadRequests().find(r => r.ref.toLowerCase() === ref.trim().toLowerCase() && r.email.toLowerCase() === email.trim().toLowerCase()) || null;
+  const { data, error } = await db.rpc("track_request", { p_ref: ref, p_email: email });
+  if (error) throw error;
+  const row = data && data[0];
+  return row ? { ...row, created: row.created_at } : null;
 }
-seedDemo();
+async function listRequests() {
+  const { data, error } = await db.from("requests").select("*").order("created_at", { ascending: false });
+  if (error) throw error;
+  return data.map(r => ({ ...r, created: r.created_at }));
+}
+async function updateRequest(r, changes) {
+  const history = { ...(r.history || {}) };
+  if (changes.stage !== r.stage) history[changes.stage] = new Date().toISOString();
+  const { error } = await db.from("requests").update({ ...changes, history }).eq("ref", r.ref);
+  if (error) throw error;
+  Object.assign(r, changes, { history });
+}
