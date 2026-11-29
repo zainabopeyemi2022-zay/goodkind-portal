@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Track a request | Goodkind</title>
+  <meta name="description" content="Check the latest updates on your request." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header"></div>
+  <main id="main">
+    <div class="container page">
+      <p class="crumbs"><a href="index.html">Home</a> / Track a request</p>
+      <span class="eyebrow">Every step, in the know</span>
+      <h1 class="page-title">Less wondering.<br />More getting on with life.</h1>
+      <p class="muted">Check your latest updates with your request reference and email.</p>
+      <form id="track-form" class="panel lilac track-form" novalidate>
+        <div class="field"><label for="ref">Request reference</label><input id="ref" name="ref" placeholder="GK-1048" /></div>
+        <div class="field"><label for="temail">Email address</label><input id="temail" name="email" type="email" placeholder="you@example.com" /></div>
+        <button class="btn btn-dark" type="submit">Find request →</button>
+      </form>
+      <p class="error" id="track-error" role="alert"></p>
+      <div id="result" hidden tabindex="-1"></div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/track.js"></script>
+</body>
+</html>

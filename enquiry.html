@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Make an enquiry | Goodkind</title>
+  <meta name="description" content="Tell us what you need and we'll be in touch within one working day." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header"></div>
+  <main id="main">
+    <div class="container page">
+      <p class="crumbs"><a href="index.html">Services</a> / Make an enquiry</p>
+      <span class="eyebrow">Let's get it sorted</span>
+      <h1 class="page-title">A little detail.<br />The right kind of help.</h1>
+      <p class="muted">Tell us what you need and we'll be in touch within one working day.</p>
+      <div class="two-col">
+        <div class="panel">
+          <form id="enquiry-form" novalidate>
+            <h2>What can we help with?</h2>
+            <div class="field"><label for="service">Service *</label><select id="service" name="service" aria-describedby="service-error"></select><p class="error" id="service-error" role="alert"></p></div>
+            <div class="field"><label for="title">Enquiry title *</label><input id="title" name="title" placeholder="e.g. Kitchen tap repair" aria-describedby="title-error" /><p class="error" id="title-error" role="alert"></p></div>
+            <div class="field"><label for="details">Tell us a little more *</label><textarea id="details" name="details" rows="5" aria-describedby="details-error"></textarea><p class="error" id="details-error" role="alert"></p></div>
+            <div class="field"><label for="file">Add photos or documents (optional)</label><input type="file" id="file" accept=".jpg,.jpeg,.png,.pdf" /><p class="hint">JPG, PNG or PDF, up to 10 MB each.</p><p class="error" id="file-error" role="alert"></p></div>
+            <div class="row">
+              <div class="field"><label for="area">Area / city *</label><input id="area" name="area" placeholder="e.g. Bodija, Ibadan" aria-describedby="area-error" /><p class="error" id="area-error" role="alert"></p></div>
+              <div class="field"><label for="timing">Preferred timing (optional)</label><select id="timing" name="timing"><option>As soon as possible</option><option>Within the next week</option><option>Within the next month</option><option>I'm flexible</option></select></div>
+            </div>
+            <h2>How can we reach you?</h2>
+            <div class="row">
+              <div class="field"><label for="first">First name *</label><input id="first" name="first" autocomplete="given-name" aria-describedby="first-error" /><p class="error" id="first-error" role="alert"></p></div>
+              <div class="field"><label for="last">Last name *</label><input id="last" name="last" autocomplete="family-name" aria-describedby="last-error" /><p class="error" id="last-error" role="alert"></p></div>
+            </div>
+            <div class="field"><label for="email">Email address *</label><input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error" /><p class="error" id="email-error" role="alert"></p></div>
+            <div class="field"><label for="phone">Phone number (optional)</label><input type="tel" id="phone" name="phone" placeholder="0803 123 4567" autocomplete="tel" aria-describedby="phone-error" /><p class="error" id="phone-error" role="alert"></p></div>
+            <div class="field check"><input type="checkbox" id="consent" name="consent" aria-describedby="consent-error" /><label for="consent">I agree to the <a href="privacy.html">Privacy Policy</a> and to being contacted about this enquiry.</label><p class="error" id="consent-error" role="alert"></p></div>
+            <button class="btn btn-dark" type="submit">Submit enquiry →</button>
+            <p class="small-note">No payment needed. No commitment until you approve a quote.</p>
+          </form>
+          <div id="done" hidden tabindex="-1">
+            <h2>Enquiry sent. Thank you!</h2>
+            <p>Your request reference is</p><p class="ref" id="ref"></p>
+            <p class="muted">Keep it safe. Use it with <strong id="done-email"></strong> to track your request.</p>
+            <div class="hero-actions"><a class="btn btn-dark" href="track.html">Track my request</a><a class="btn btn-light" href="index.html">Back to services</a></div>
+          </div>
+        </div>
+        <aside>
+          <div class="panel lilac"><h2>You ask.<br />We take care of the rest.</h2>
+            <ol class="mini"><li><strong>We review your enquiry</strong> Our team finds the right people for your job.</li><li><strong>We get in touch</strong> Expect a response within one working day.</li><li><strong>You decide</strong> Review your personalised quote. No pressure.</li></ol></div>
+          <div class="panel lime"><h3>Prefer to talk it through?</h3><p>Call 0800 000 0148<br />Mon–Fri, 9am–5pm</p></div>
+          <p class="small-note">For urgent or emergency issues, contact an appropriate emergency service. This portal is for non-emergency enquiries.</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/enquiry.js"></script>
+</body>
+</html>
