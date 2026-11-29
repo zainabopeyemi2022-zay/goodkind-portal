@@ -1,4 +1,5 @@
 // Home page: filterable services
+const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 const grid = document.getElementById("service-grid");
 const tabsBox = document.getElementById("tabs");
 const searchInput = document.getElementById("search");
@@ -23,7 +24,7 @@ function renderServices() {
   list.forEach(s => {
     const card = document.createElement("article");
     card.className = "card";
-    card.innerHTML = `<span class="cat">${esc(s.category)}</span><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p>
+    card.innerHTML = `<div class="card-img"><img src="images/${slug(s.name)}.jpg" alt="" loading="lazy" width="400" height="267" onerror="this.remove()"></div><span class="cat">${esc(s.category)}</span><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p>
       <div class="card-foot"><span>From ${naira(s.price)}</span><a href="enquiry.html?service=${encodeURIComponent(s.name)}">Get a quote →</a></div>`;
     grid.appendChild(card);
   });

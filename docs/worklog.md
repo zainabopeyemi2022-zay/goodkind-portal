@@ -45,3 +45,5 @@ Project 1: Goodkind Local Business Service Portal (Arrowstack Web Development In
 - Run all tests in `docs/test-evidence.md` and save screenshots in `evidence/`.
 - Deploy to Netlify and run a Lighthouse performance review.
 - Update `docs/` and prepare the demo.
+
+Connected Supabase, set up staff auth, added status filter and search, added service photos.

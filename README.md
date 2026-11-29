@@ -65,5 +65,7 @@ HTML, CSS, JavaScript (no framework). Supabase (PostgreSQL + Auth + row-level se
 - [Test evidence](docs/test-evidence.md)
 - [Limitations and next steps](docs/limitations-and-next-steps.md)
 
+Photos from Unsplash/Pexels/Pinterest (free licence).
+
 ## Known limitations
 See `docs/limitations-and-next-steps.md`. Main ones: no email notifications, uploaded files are not stored, no rate limiting on tracking lookups, and staff accounts are created manually.
