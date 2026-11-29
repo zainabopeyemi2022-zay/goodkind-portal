@@ -45,7 +45,7 @@ form.addEventListener("submit", async e => {
   let req;
   try { req = await createRequest({ service: v("service"), title: v("title"), details: v("details"), area: v("area"),
     address: v("area"), timing: v("timing"), name: v("first") + " " + v("last"), email: v("email"), phone: v("phone") }); }
-  catch (err) { console.error(err); formError.textContent = "Sorry, we couldn't send your enquiry. Please check your connection and try again."; submitBtn.disabled = false; return; }
+  catch (err) { console.error(err); formError.textContent = "Sorry, we couldn't send your enquiry. (" + (err && err.message ? err.message : err) + ")"; submitBtn.disabled = false; return; }
   form.hidden = true;
   const done = document.getElementById("done");
   done.hidden = false;

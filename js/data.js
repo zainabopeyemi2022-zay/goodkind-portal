@@ -25,7 +25,7 @@ const STAGES = [
 
 const naira = n => "₦" + Number(n).toLocaleString("en-NG");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const SUPABASE_URL = "https://cqezbthwsadaefaielkd.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://cqezbthwsadaefaielkd.supabase.co";
 const SUPABASE_KEY = "sb_publishable_N2B119T46gREDtw-pXozHg_qllhvsnd";
 const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 

@@ -27,11 +27,31 @@ document.getElementById("logout").addEventListener("click", async () => {
   }
 });
 
+let all = [], statusFilter = "All";
 async function render() {
-  let reqs;
-  try { reqs = await listRequests(); }
+  try { all = await listRequests(); }
   catch (e) { console.error(e); listEl.innerHTML = '<p class="error">Could not load requests. Please try again.</p>'; return; }
-  listEl.innerHTML = reqs.length ? "" : '<p class="empty">No requests yet.</p>';
+  buildStatusTabs(); draw();
+}
+function buildStatusTabs() {
+  const box = document.getElementById("status-tabs");
+  box.innerHTML = "";
+  ["All", ...STAGES.map(s => s.t)].forEach(name => {
+    const n = name === "All" ? all.length : all.filter(r => STAGES[r.stage].t === name).length;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "tab"; b.textContent = `${name} (${n})`;
+    b.setAttribute("aria-pressed", name === statusFilter);
+    b.addEventListener("click", () => { statusFilter = name; buildStatusTabs(); draw(); });
+    box.appendChild(b);
+  });
+}
+function draw() {
+  const term = document.getElementById("req-search").value.trim().toLowerCase();
+  const reqs = all.filter(r =>
+    (statusFilter === "All" || STAGES[r.stage].t === statusFilter) &&
+    (!term || (r.ref + " " + r.name + " " + r.email + " " + r.title).toLowerCase().includes(term)));
+  document.getElementById("count").textContent = `${reqs.length} request${reqs.length === 1 ? "" : "s"} shown`;
+  listEl.innerHTML = reqs.length ? "" : '<p class="empty">No requests match.</p>';
   reqs.forEach(r => {
     const card = document.createElement("article");
     card.className = "panel";
@@ -57,9 +77,19 @@ async function render() {
           quote: q ? Number(q) : null,
           appointment: card.querySelector(".ap").value.trim() || null
         });
-        msg.textContent = "Saved ✓";
+                msg.textContent = "Saved ✓"; buildStatusTabs();
       } catch (e) { console.error(e); msg.textContent = "Could not save. Try again."; }
     });
     listEl.appendChild(card);
   });
 }
+const pw = document.getElementById("pass");
+const pwBtn = document.getElementById("pw-toggle");
+pwBtn.addEventListener("click", () => {
+  const show = pw.type === "password";
+  pw.type = show ? "text" : "password";
+  pwBtn.classList.toggle("on", show);
+  pwBtn.setAttribute("aria-pressed", show);
+  pwBtn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+});
+document.getElementById("req-search").addEventListener("input", draw);

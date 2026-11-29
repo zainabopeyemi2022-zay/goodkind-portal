@@ -22,7 +22,14 @@
       <section id="gate" class="panel gate">
         <form id="gate-form" novalidate>
           <div class="field"><label for="staff-email">Staff email</label><input id="staff-email" type="email" autocomplete="username" /></div>
-          <div class="field"><label for="pass">Password</label><input id="pass" type="password" autocomplete="current-password" /></div>
+          <div class="field"><label for="pass">Password</label>
+  <div class="pw-wrap">
+    <input id="pass" type="password" autocomplete="current-password" />
+    <button type="button" id="pw-toggle" class="pw-toggle" aria-label="Show password" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/><line class="slash" x1="3" y1="3" x2="21" y2="21"/></svg>
+    </button>
+  </div>
+</div>
           <p class="error" id="gate-error" role="alert"></p>
           <button class="btn btn-dark" type="submit">Enter dashboard</button>
         </form>
@@ -33,7 +40,12 @@
           <p class="muted">Update the status, quote and appointment. Customers see changes on the Track page.</p>
           <button id="logout" class="btn btn-light" type="button">Log out</button>
         </div>
-        <div id="list"></div>
+        <div class="toolbar">
+  <div class="tabs" id="status-tabs" role="group" aria-label="Filter by status"></div>
+  <div class="search"><label for="req-search">Search requests</label><input type="search" id="req-search" placeholder="Search reference, name or email…" /></div>
+</div>
+<p id="count" class="muted" aria-live="polite"></p>
+<div id="list"></div>
       </section>
     </div>
   </main>

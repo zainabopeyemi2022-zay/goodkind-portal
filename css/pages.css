@@ -52,3 +52,8 @@ label.field { font-size: .8rem; font-weight: 600; }
 .saved { font-size: .85rem; margin-left: 10px; color: #2d6a1f; }
 .admin-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 20px 0; }
 .gate { max-width: 420px; }
+.pw-wrap { position: relative; }
+.pw-wrap input { padding-right: 48px; }
+.pw-toggle { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: none; border: 0; padding: 8px; cursor: pointer; color: var(--ink-soft); display: grid; place-items: center; border-radius: 8px; }
+.pw-toggle .slash { display: none; }
+.pw-toggle.on .slash { display: block; }
