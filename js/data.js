@@ -28,9 +28,12 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 const SUPABASE_URL = "https://cqezbthwsadaefaielkd.supabase.co";
 const SUPABASE_KEY = "sb_publishable_N2B119T46gREDtw-pXozHg_qllhvsnd";
 const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+const pub = window.supabase
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } })
+  : null;
 
 async function createRequest(d) {
-  const { data, error } = await db.rpc("create_request", {
+  const { data, error } = await pub.rpc("create_request", {
     p_service: d.service, p_title: d.title, p_details: d.details, p_area: d.area,
     p_timing: d.timing, p_name: d.name, p_email: d.email, p_phone: d.phone || null
   });
@@ -38,7 +41,7 @@ async function createRequest(d) {
   return { ref: data, email: d.email };
 }
 async function findRequest(ref, email) {
-  const { data, error } = await db.rpc("track_request", { p_ref: ref, p_email: email });
+  const { data, error } = await pub.rpc("track_request", { p_ref: ref, p_email: email });
   if (error) throw error;
   const row = data && data[0];
   return row ? { ...row, created: row.created_at } : null;
@@ -55,3 +58,13 @@ async function updateRequest(r, changes) {
   if (error) throw error;
   Object.assign(r, changes, { history });
 }
+const RECENT_KEY = "gk_recent";
+function getRecent() { try { return JSON.parse(localStorage.getItem(RECENT_KEY)) || []; } catch { return []; } }
+function rememberRequest(ref, email) {
+  try {
+    const list = getRecent().filter(r => r.ref !== ref);
+    list.unshift({ ref, email });
+    localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 5)));
+  } catch (e) { console.error(e); }
+}
+function forgetRecent() { try { localStorage.removeItem(RECENT_KEY); } catch (e) { console.error(e); } }

@@ -54,6 +54,10 @@ Run each test, write **Pass** or **Fail** under Result, add the Date, and save a
 | T29 | Keyboard | Tab through header, form and dashboard | Visible focus on every control; skip link works | | | evidence/t29-keyboard.png |
 | T30 | Lighthouse | Run Lighthouse on the deployed site (Chrome DevTools, Lighthouse tab) | Record scores below | | | evidence/t30-lighthouse.png |
 | T31 | Deployed site | Open the live URL on a phone | All pages load and the enquiry works | | | evidence/t31-live.png |
+T32: After the enquiry, "Track my request" opens the Track page and shows the request.
+T33: Visit the staff dashboard, then use Track. The lookup still works.
+T34: Set a request to "All sorted". The badge says Completed.
+T35: "Forget these" clears the saved list.
 
 ### Lighthouse scores (fill in after T30)
 | Page | Performance | Accessibility | Best Practices | SEO |

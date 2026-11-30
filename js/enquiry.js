@@ -50,6 +50,8 @@ form.addEventListener("submit", async e => {
   const done = document.getElementById("done");
   done.hidden = false;
   document.getElementById("ref").textContent = req.ref;
+rememberRequest(req.ref, req.email);
+document.getElementById("track-link").href = "track.html?ref=" + encodeURIComponent(req.ref);
   document.getElementById("done-email").textContent = req.email;
   done.focus();
 });

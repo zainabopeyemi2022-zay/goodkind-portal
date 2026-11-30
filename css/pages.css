@@ -60,3 +60,6 @@ label.field { font-size: .8rem; font-weight: 600; }
 .card { overflow: hidden; }
 .card-img { margin: -22px -22px 6px; aspect-ratio: 3 / 2; background: var(--lilac); }
 .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.confirm { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.confirm p { width: 100%; font-size: .9rem; }
+.badge-done { background: var(--ink); color: #fff; }

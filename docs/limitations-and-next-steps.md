@@ -17,3 +17,5 @@
 
 ## If usage grew 10x
 Move from browser storage to a hosted database with indexes on reference and email, add rate limiting on lookups, and add server-side validation.
+
+Customers must remember their reference or use the same device. Next: email the reference and status updates to customers.

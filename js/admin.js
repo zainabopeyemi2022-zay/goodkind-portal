@@ -21,16 +21,20 @@ document.getElementById("gate-form").addEventListener("submit", async e => {
   show();
 });
 
-document.getElementById("logout").addEventListener("click", async () => {
-  if (confirm("Log out of the staff dashboard?")) {
-    await db.auth.signOut(); location.reload();
-  }
-});
+const lo = document.getElementById("logout"), lc = document.getElementById("logout-confirm");
+lo.addEventListener("click", () => { lc.hidden = false; lo.hidden = true; document.getElementById("logout-no").focus(); });
+document.getElementById("logout-no").addEventListener("click", () => { lc.hidden = true; lo.hidden = false; lo.focus(); });
+document.getElementById("logout-yes").addEventListener("click", async () => { await db.auth.signOut(); location.reload(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !lc.hidden) document.getElementById("logout-no").click(); });
 
 let all = [], statusFilter = "All";
 async function render() {
   try { all = await listRequests(); }
-  catch (e) { console.error(e); listEl.innerHTML = '<p class="error">Could not load requests. Please try again.</p>'; return; }
+    catch (e) {
+    console.error(e);
+    if (e.status === 401 || /jwt|token|user/i.test(e.message || "")) { await db.auth.signOut(); location.reload(); return; }
+    listEl.innerHTML = '<p class="error">Could not load requests. (' + esc(e.message || e) + ')</p>'; return;
+  }
   buildStatusTabs(); draw();
 }
 function buildStatusTabs() {

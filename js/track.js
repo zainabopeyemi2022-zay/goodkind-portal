@@ -14,7 +14,7 @@ function render(r) {
   }).join("");
   out.innerHTML = `
   <p class="eyebrow">Request ${esc(r.ref)}</p>
-  <div class="result-head"><h2>${esc(r.title)}</h2><span class="badge">${done ? "Completed" : "In progress"}</span></div>
+  <div class="result-head"><h2>${esc(r.title)}</h2><span class="badge ${done ? "badge-done" : ""}">${done ? "Completed" : r.stage === 0 ? "Received" : "In progress"}</span></div>
   <p class="muted">${esc(r.service)} · Submitted ${fmt(r.created)}</p>
   <div class="result-grid">
     <div>
@@ -42,5 +42,29 @@ form.addEventListener("submit", async e => {
   try { r = await findRequest(ref, email); }
   catch (e) { console.error(e); err.textContent = "Something went wrong. Please try again."; return; }
   if (!r) { err.textContent = "We couldn't find a request with those details. Check your reference (like GK-1048) and email."; return; }
-  err.textContent = ""; render(r); out.focus();
+    err.textContent = ""; rememberRequest(r.ref, email.trim().toLowerCase()); drawRecent(); render(r); out.focus();
 });
+const qs = new URLSearchParams(location.search);
+if (qs.get("ref")) form.elements.ref.value = qs.get("ref");
+const box = document.getElementById("recent");
+function drawRecent() {
+  const list = getRecent();
+  box.hidden = !list.length;
+  const wrap = document.getElementById("recent-list");
+  wrap.innerHTML = "";
+  list.forEach(r => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "tab"; b.textContent = r.ref;
+    b.addEventListener("click", () => {
+      form.elements.ref.value = r.ref; form.elements.email.value = r.email;
+      form.requestSubmit();
+    });
+    wrap.appendChild(b);
+  });
+}
+document.getElementById("forget").addEventListener("click", () => { forgetRecent(); drawRecent(); });
+drawRecent();
+if (qs.get("ref")) {
+  const m = getRecent().find(r => r.ref === qs.get("ref"));
+  if (m) { form.elements.email.value = m.email; form.requestSubmit(); }
+}
