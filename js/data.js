@@ -1,4 +1,3 @@
-// ---- Shared data + data layer. Later we swap the localStorage parts for Supabase. ----
 const SERVICES = [
   { id: 1, category: "Repairs", name: "Home repairs", desc: "Leaky taps, loose handles and the fixes you've been putting off.", price: 15000 },
   { id: 2, category: "Repairs", name: "Plumbing", desc: "Blocked drains, leaks and bathroom fittings sorted properly.", price: 20000 },
@@ -32,6 +31,7 @@ const pub = window.supabase
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } })
   : null;
 
+// ---- Customers (no login needed) ----
 async function createRequest(d) {
   const { data, error } = await pub.rpc("create_request", {
     p_service: d.service, p_title: d.title, p_details: d.details, p_area: d.area,
@@ -46,6 +46,8 @@ async function findRequest(ref, email) {
   const row = data && data[0];
   return row ? { ...row, created: row.created_at } : null;
 }
+
+// ---- Staff (logged in) ----
 async function listRequests() {
   const { data, error } = await db.from("requests").select("*").order("created_at", { ascending: false });
   if (error) throw error;
@@ -54,10 +56,18 @@ async function listRequests() {
 async function updateRequest(r, changes) {
   const history = { ...(r.history || {}) };
   if (changes.stage !== r.stage) history[changes.stage] = new Date().toISOString();
-  const { error } = await db.from("requests").update({ ...changes, history }).eq("ref", r.ref);
+  const { data, error } = await db.from("requests").update({ ...changes, history }).eq("ref", r.ref).select("ref");
   if (error) throw error;
+  if (!data || data.length === 0) throw new Error("Not saved: no permission or request not found");
   Object.assign(r, changes, { history });
 }
+async function deleteRequest(ref) {
+  const { data, error } = await db.from("requests").delete().eq("ref", ref).select("ref");
+  if (error) throw error;
+  if (!data || data.length === 0) throw new Error("Not deleted: no permission");
+}
+
+// ---- Remember recent requests on this device ----
 const RECENT_KEY = "gk_recent";
 function getRecent() { try { return JSON.parse(localStorage.getItem(RECENT_KEY)) || []; } catch { return []; } }
 function rememberRequest(ref, email) {

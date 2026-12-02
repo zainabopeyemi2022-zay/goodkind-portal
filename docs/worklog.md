@@ -46,4 +46,7 @@ Project 1: Goodkind Local Business Service Portal (Arrowstack Web Development In
 - Deploy to Netlify and run a Lighthouse performance review.
 - Update `docs/` and prepare the demo.
 
+Staff dashboard: Active tab, next-step button, validation, delete with confirmation. Track page: opens latest request, auto-refresh every 30 seconds.
+Customers get status changes by checking the page. Next step: email or SMS notifications when staff change a status.
+
 Connected Supabase, set up staff auth, added status filter and search, added service photos.

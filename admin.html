@@ -37,23 +37,34 @@
 
       <section id="panel" hidden>
         <div class="admin-bar">
-          <p class="muted">Update the status, quote and appointment. Customers see changes on the Track page.</p>
-          <div class="logout-box">
+  <p class="muted">
+    Update the status, quote and appointment.
+    Customers see changes on the Track page.
+  </p>
+
   <div class="logout-box">
-  <button id="logout" class="btn btn-light" type="button">Log out</button>
-  <div id="logout-confirm" class="confirm" hidden role="alertdialog" aria-labelledby="lc-text">
-    <p id="lc-text">Log out of the staff dashboard?</p>
-    <button id="logout-yes" class="btn btn-dark" type="button">Yes, log out</button>
-    <button id="logout-no" class="btn btn-light" type="button">Cancel</button>
+    <button id="logout" class="btn btn-light" type="button">
+      Log out
+    </button>
+
+    <div id="logout-confirm" class="confirm"
+         hidden
+         role="alertdialog"
+         aria-labelledby="lc-text">
+
+      <p id="lc-text">Log out of the staff dashboard?</p>
+
+      <button id="logout-yes" class="btn btn-dark" type="button">
+        Yes, log out
+      </button>
+
+      <button id="logout-no" class="btn btn-light" type="button">
+        Cancel
+      </button>
+
+    </div>
   </div>
 </div>
-  <div id="logout-confirm" class="confirm" hidden role="alertdialog" aria-labelledby="lc-text">
-    <p id="lc-text">Log out of the staff dashboard?</p>
-    <button id="logout-yes" class="btn btn-dark" type="button">Yes, log out</button>
-    <button id="logout-no" class="btn btn-light" type="button">Cancel</button>
-  </div>
-</div>
-        </div>
         <div class="toolbar">
   <div class="tabs" id="status-tabs" role="group" aria-label="Filter by status"></div>
   <div class="search"><label for="req-search">Search requests</label><input type="search" id="req-search" placeholder="Search reference, name or email…" /></div>

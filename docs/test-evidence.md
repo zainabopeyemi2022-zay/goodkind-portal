@@ -58,6 +58,10 @@ T32: After the enquiry, "Track my request" opens the Track page and shows the re
 T33: Visit the staff dashboard, then use Track. The lookup still works.
 T34: Set a request to "All sorted". The badge says Completed.
 T35: "Forget these" clears the saved list.
+T36: Staff moves a request to the next step and the customer sees it within 30 seconds.
+T37: Within 30 seconds the page updates by itself, or click Refresh now.
+T38: Keep going through Visit confirmed (needs an appointment), Service in progress and All sorted. The badge turns into a dark Completed.
+T40: The request leaves Active and appears under All sorted.
 
 ### Lighthouse scores (fill in after T30)
 | Page | Performance | Accessibility | Best Practices | SEO |
